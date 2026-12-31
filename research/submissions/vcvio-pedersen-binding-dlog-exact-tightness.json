@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pedersen binding is exactly as hard as discrete log: every solver gives a binder with the same success probability, no loss either way",
+  "claim": "Exact tightness frontier for the pinned VCVio Pedersen commitment (pedersenCommit over a field F, additive group G, generator g with bijective scalar map): (1) for every DLog solver there is a binding adversary whose bindingExperiment success probability equals the solver's dlogExperiment success probability exactly; (2) for every threshold epsilon, a binder reaching epsilon exists iff a DLog solver reaching epsilon exists; (3) the trivial binder that always opens one message twice succeeds with probability 0 while its pinned dlogReduction succeeds with probability exactly 1/|F|, so the forward reduction has a characterised strict gap and per-adversary equality in that direction is false; (4) for every c < 1 some binder and some solver both exceed c, so no loss factor below 1 is possible in either direction.",
+  "novelty": "Pinned VCVio.Schemes.Pedersen proves only the one-way reduction binding_le_dlog. No converse, threshold equivalence, gap characterisation or least-factor statement exists upstream. The converse binder wins exactly when the solver is right, using injectivity of the generator scalar map; the trivial-binder component proves the forward direction is not an equality, which separates this from a companion restatement of the pinned inequality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/Pedersen.lean",
+      "relationship": "Pinned pedersenCommit, dlogReduction and one-way binding_le_dlog anchored in the root statement; converse and tightness formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4315",
+      "relationship": "Open hash-commitment exact gap; different scheme and axis, no Pedersen or DLog tightness."
+    }
+  ],
+  "research_direction": "Commitment schemes in VCVio: exact reduction tightness between binding and hardness assumptions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/Pedersen.lean",
+        "title": "Pinned VCVio Pedersen commitment scheme",
+        "relationship": "Pinned pedersenCommit/bindingExperiment/dlogExperiment/dlogReduction declarations anchored in the root statement.",
+        "priority_evidence": "Policy v7 in-scope territory: commitment schemes and hardness-assumption reductions for post-quantum signature building blocks via VCVio.",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-31: open 290 and closed 400 latest PR title+body checked, Pedersen hits only closed #5563 mentioning Pedersen-style consumers (different axis); no merged artifact imports VCVio.Schemes.Pedersen (first use), sibling VCVio.Schemes.HashAndSign merged repeatedly in this track under the same pin era."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-pedersen-binding-dlog-exact-tightness.json",
+    "reproduce": "pnp check research/submissions/vcvio-pedersen-binding-dlog-exact-tightness.json --lean under Policy v7. Locally compiled clean under Lean 4.36.0 -DwarningAsError=true as the exact isolated bundle (single import VCVio.Schemes.Pedersen) against the pinned VCVio closure at de1c84d6, source 4162 bytes, canonical pp.all statement about 15.6 KB, axioms propext/Classical.choice/Quot.sound only, no sorry, triviality 0/5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter for Lana: converse binder from any DLog solver with exact probability equality via generator injectivity, threshold iff, trivial-binder strict gap 0 versus 1/|F| for the pinned forward reduction, and least-factor sharpness; gate-checked size/canonical statement and novelty live."
+  },
+  "limitations": "Abstract field/group with bijective generator scalar map and uniform setup sampling; concrete group instantiation, computational adversary bounds, and hiding are not claimed. The perfect solver in the sharpness component is information-theoretic (choice over the generator bijection), so factor 1 is a statement about these experiments, not about efficient adversaries."
+}
