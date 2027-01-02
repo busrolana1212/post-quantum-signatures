@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "XMSS shard multiproof helpers decompose exactly for arbitrary shard sets and leaf counts: intra-shard helpers plus the top multiproof",
+  "claim": "Merged #6254 prices one opened leaf in each of m consecutive level-t subtree shards of a height-h XMSS tree, with limitations verbatim: exactly one opened leaf per shard and shards are consecutive level-t subtrees inside one height-h tree; multiple leaves per shard, non-consecutive shards, and mixed shard heights are not classified. This closes the first two clauses for every leaf set S below 2^h and every t <= h. Let Q be the occupied shard roots a/2^t and S_s the offsets a mod 2^t of the leaves in shard s. (1) Exact decomposition: the native EthLib helper count of S equals the sum over s in Q of the height-t helper counts of the S_s, plus the height-(h-t) helper count of Q itself; sharing between shards is exactly the top multiproof, never more and never less, for arbitrary shard sets and arbitrary multiplicities. (2) One leaf per shard: the count is t*|Q| plus the top term, so it depends only on the occupied shard set, not on the offsets, with no consecutiveness hypothesis. (3) Full occupancy Q = range(2^(h-t)) with one leaf per shard costs exactly t*2^(h-t): zero top overhead. (4) In all cases the count is at most |S|*t + |Q|*(h-t). The distribution matters exactly as the decomposition says: at h=2, S={0,1} costs 1 helper while S={0,2} costs 2. The obstacle is that helpers above level t are shared between shards while helpers below t never are; a per-shard sum without the top term overcounts exactly the shared ancestors, and the consecutive-shard endpoint formula of #6254 has no analogue once shards are arbitrary or carry several leaves.",
+  "novelty": "Checked live 2027-01-02 in post-quantum-signatures: research tree (4100 entries, untruncated) filename scan for shard/multiproof/helper/decomposition returns merged #6254 xmss-shard-multiproof-helper-frontier (consecutive shards, one leaf each) as the only shard helper entry, plus addressed-merkle-shards (parser assembly, no helper count) and subtree-cover-invariance (complete antichain covers, not arbitrary multiplicities); open-PR title scan (300 most recent) shows no shard decomposition entry, nearest open #6335 modularity across separated batches with a nonempty middle batch; closed-PR title scan (300 most recent) shows #6352 helper census closed unmerged, which is a private lemma here, not the headline. No entry proves the arbitrary-shard, arbitrary-multiplicity decomposition or its one-per-shard and full-occupancy consequences. Novelty, cap, pin and behind rechecked immediately before signing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6254",
+      "relationship": "Merged: exact helper count for one leaf in each of m consecutive level-t shards, offset invariance, full-range and single-shard cases. Its limitations state multiple leaves per shard and non-consecutive shards are not classified; this proves the exact decomposition for arbitrary shard sets and multiplicities, of which the one-per-shard formula here is the offset-invariant consequence without consecutiveness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6334",
+      "relationship": "Merged: worst-case helper count after bounded cancellations from an arbitrary eligible set, via a nested survivor family. Different optimisation domain; disclosed because its layer census is the same counting mechanism used privately here, while the headline is the shard decomposition it does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6335",
+      "relationship": "Open: modularity identity for helper counts across left/middle/right separated batches with a nonempty middle batch. Different partition (interval cuts, not level-t shards) and no intra-shard/top decomposition; disclosed as nearest open neighbour."
+    },
+    {
+      "reference": "Pinned EthLib EthLib/Cryptography/Proofs/Merkle/Multiproof/Basic.lean",
+      "relationship": "Upstream defines the native helpers list and proves its membership, level and nodup characterisations used here; it states no shard decomposition, occupancy formula or helper census."
+    }
+  ],
+  "research_direction": "Exact shard decomposition of XMSS multiproof helper counts for arbitrary occupied shards and multiplicities",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6254",
+        "title": "XMSS shard multiproof helper frontier: one leaf per subtree shard, arbitrary offsets, exact helper count and offset invariance (formal)",
+        "authors": [
+          "fretheimkariotis340387-hash"
+        ],
+        "relationship": "Consecutive level-t shards with one leaf each and the explicit not-classified limitation for multiple leaves per shard and non-consecutive shards. This keeps its shard geometry and removes both restrictions with an exact intra-shard plus top-multiproof decomposition.",
+        "priority_evidence": "Merged credited record on MuncleUscles/post-quantum-signatures, merged 2027-01-01."
+      }
+    ],
+    "discovery_basis": "Limitations-first on merged #6254: ancestor counts split at level t, disjoint inside shards below t and shared exactly as the occupied-root multiproof above t, so the helper census telescopes into intra-shard counts plus the top count for arbitrary shard sets and multiplicities; one-per-shard and full occupancy then read off exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-shard-multiproof-arbitrary-decomposition.json",
+    "reproduce": "pnp check research/submissions/xmss-shard-multiproof-arbitrary-decomposition.json --lean. Locally compiled clean under Lean 4.36.0 -DwarningAsError=true as the exact isolated bundle (imports Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Data.Finset.Card, Mathlib.Data.Fintype.Prod, Mathlib.Tactic, EthLib.Cryptography.Proofs.Merkle.Multiproof.Basic; the EthLib module is merged #6254/#6334 precedent in this track, Mathlib.Tactic merged #6262) against the pinned EthLib closure, axioms propext/Classical.choice/Quot.sound only, no sorry, no own definitions in the root statement (used constants contain no Contribution.*), dependencies [], source 28372 bytes, canonical s-expr statement 15472 bytes measured directly, triviality probes decide/grind/omega/rfl/simp_all 0/5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter for Lana: took the multiple-leaves-per-shard and non-consecutive-shards limitation of merged #6254, proved the exact intra-shard plus top-multiproof decomposition for arbitrary leaf sets, derived the one-per-shard offset-invariant formula, full-occupancy zero top overhead and the standalone bound, and gate-checked canonical size, triviality, novelty, pin and cap live."
+  },
+  "limitations": "Uniform shard height t inside one height-h tree; mixed shard heights, opened internal nodes, byte encoding, running time and security are not classified. The decomposition counts cold helper digests for distinct depth-h leaves; the helper census used in the proof is a private lemma, not claimed as a headline."
+}
