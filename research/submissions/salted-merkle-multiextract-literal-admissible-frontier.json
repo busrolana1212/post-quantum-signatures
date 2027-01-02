@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Salted Merkle multi-extractor is literally admissible iff k <= 1 or no commitment value exists: distinct-index positions never extract bot",
+  "claim": "Merged #6279 classifies literal vs repaired multi-extractor admissibility (Def 7.1, ePrint 2025/2166 p.49) abstractly, with limitation verbatim: 'no concrete scheme extractor is shown admissible, and the strictness witness is the abstract distinct-index extractor, not the section 8.3 Merkle extractor.' This closes it for the pinned concrete extractor SaltedMerkle.multiExtract enc d (MTMultiExtract, section 8.3), for every query encoding enc and depths d. (1) SaltedMerkle.extract enc d0 rt D is never the all-bot decommitment, for every root rt and every database D, empty or collisionful: its trapdoor tree carries rt at the root, the bot trapdoor carries none. (2) Exact bot dichotomy: position i of a tuple tic extracts to bot iff tic has a repeated oracle index; on distinct-index tuples every position, early or late, extracts non-bot. (3) multiExtract is admissible in the repaired sense, and literally admissible iff k <= 1 or IsEmpty Y: for k >= 2 with a commitment value present the singleton tuple already extracts non-bot at position 0, which literal Def 7.1 forbids, so the repair is necessary for the actual Merkle extractor; the two degenerate regimes are exactly where literal admissibility survives. The obstacle is that non-bot extraction is not a correctness statement: it must hold on arbitrary databases where no opening checks, and it is the root-label retention of the reconstructed partial tree, not binding or collision-freeness, that forces it.",
+  "novelty": "Checked live 2027-01-02 in post-quantum-signatures: research tree (4100 entries, untruncated) filename scan for multi-extract/admissib/literal returns merged #6279 multi-extractor-admissible-literal-exact as the only literal-admissibility entry; whole-track git grep on origin/research for 'AdmissibleLiteral' and 'not literally admissible' hits only #6279, and 'Salted.Extract' hits only merged vc-position-binding-frontier (position-binding collision frontier, no admissibility statement). Open-PR title scan (300 most recent) shows no multi-extractor admissibility entry. No entry proves the concrete section 8.3 extractor is not literally admissible for k >= 2, its exact bot dichotomy, or the k <= 1 / IsEmpty Y frontier. Novelty, cap, pin and behind rechecked immediately before signing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6279",
+      "relationship": "Merged: abstract exact classification literal = repaired + early-position degeneracy, repair strict iff k >= 2, with limitation that no concrete scheme extractor is shown admissible and the strictness witness is not the section 8.3 Merkle extractor. This instantiates the strictness on the concrete pinned SaltedMerkle.multiExtract and sharpens it to an exact k <= 1 or IsEmpty Y frontier with a per-position bot dichotomy."
+    },
+    {
+      "reference": "Pinned VCVio VCVio/CryptoFoundations/MerkleTree/Salted/Extract.lean at VCVio@de1c84d6",
+      "relationship": "Upstream defines extract/multiExtract/tdBot and proves multiExtract_admissible (repaired sense), binding and validity; it states no literal-admissibility verdict, no extract-never-bot law and no bot dichotomy, which are proved here. Repaired admissibility is packaged from upstream, not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/vc-position-binding-frontier.json",
+      "relationship": "Merged same-track import precedent for VCVio.CryptoFoundations.MerkleTree.Salted.Extract: exact collision frontier for position binding of the salted Merkle commitment. No admissibility content; disclosed as import precedent and closest Salted.Extract neighbour."
+    }
+  ],
+  "research_direction": "Literal vs repaired admissibility of the concrete salted Merkle multi-extractor (Def 7.1 / section 8.3)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6279",
+        "title": "Literal multi-extractor admissibility is exactly repaired admissibility plus early-position degeneracy; repair strict iff k >= 2 (formal)",
+        "authors": [
+          "dwiky22"
+        ],
+        "relationship": "Abstract classification whose limitation names the missing concrete section 8.3 witness. This keeps its definitions and proves the concrete extractor itself is the strictness witness, with the exact degenerate frontier.",
+        "priority_evidence": "Merged credited record on MuncleUscles/post-quantum-signatures, merged 2027-01-02."
+      }
+    ],
+    "discovery_basis": "Limitations-first on merged #6279 the day it merged: the reconstructed trapdoor tree always retains the claimed root, so concrete extraction is never bot on any database; that single root-label fact gives the per-position bot dichotomy and, against the literal degeneracy at position 0 of a singleton tuple, the exact k <= 1 or IsEmpty Y frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-multiextract-literal-admissible-frontier.json",
+    "reproduce": "pnp check research/submissions/salted-merkle-multiextract-literal-admissible-frontier.json --lean. Locally compiled clean under Lean 4.36.0 -DwarningAsError=true as the exact isolated bundle (import VCVio.CryptoFoundations.MerkleTree.Salted.Extract, merged precedent vc-position-binding-frontier) against the pinned VCVio@de1c84d6 closure, axioms propext/Classical.choice/Quot.sound only, no sorry, no own definitions, dependencies [], source 4689 bytes, canonical s-expr statement 11441 bytes, triviality probes decide/grind/omega/rfl/simp_all 0/5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter for Lana: took the concrete-witness limitation of merged #6279, proved salted Merkle extraction is never bot on any database via root-label retention, derived the exact per-position bot dichotomy and the literal-admissibility frontier k <= 1 or IsEmpty Y, and gate-checked canonical size, triviality, novelty, pin and cap live."
+  },
+  "limitations": "Admissibility frontier only: no extraction correctness, binding, online/offline error or concrete parameter claim; repaired admissibility is upstream multiExtract_admissible, packaged not reproved. The k >= 2 obstruction is the singleton tuple; nothing here bounds how well early positions extract, only that they never return bot on distinct-index tuples."
+}
